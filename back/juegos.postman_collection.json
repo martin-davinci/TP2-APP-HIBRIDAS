@@ -1,0 +1,83 @@
+{
+  "info": {
+    "name": "BoxGaming - Juegos y Usuarios",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register Usuario",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Admin BoxGaming\",\n  \"username\": \"adminbox\",\n  \"email\": \"admin@boxgaming.com\",\n  \"rol\": \"superadmin\",\n  \"password\": \"Admin123@\",\n  \"passwordConfirm\": \"Admin123@\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "http://localhost:3333/api/usuarios",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3333",
+          "path": ["api", "usuarios"]
+        }
+      }
+    },
+    {
+      "name": "Login Usuario",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@boxgaming.com\",\n  \"password\": \"Admin123@\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "http://localhost:3333/api/usuarios/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3333",
+          "path": ["api", "usuarios", "login"]
+        }
+      }
+    },
+    {
+      "name": "getJuegos",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer <TOKEN>", "type": "text" }
+        ],
+        "url": {
+          "raw": "http://localhost:3333/api/juegos",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3333",
+          "path": ["api", "juegos"]
+        }
+      }
+    },
+    {
+      "name": "saveJuego",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer <TOKEN>", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Hollow Knight\",\n  \"descripcion\": \"Aventura de accion en un reino subterraneo de insectos.\",\n  \"categoria\": \"Indie\",\n  \"desarrollador\": \"Team Cherry\",\n  \"plataforma\": \"https://store.steampowered.com\",\n  \"imagen\": \"/img/juegos/hollow-knight.jpg\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "http://localhost:3333/api/juegos",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3333",
+          "path": ["api", "juegos"]
+        }
+      }
+    }
+  ]
+}
